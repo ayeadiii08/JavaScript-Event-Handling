@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Background Color</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      transition: background-color 0.5s ease; /* smooth background change */
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #colorCode {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #555;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background: linear-gradient(45deg, #ff6b6b, #f06595);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click the Button to Change Background Color!</h1>
+  <button id="colorBtn">Change Color</button>
+  <div id="colorCode">#FFFFFF</div>
+
+  <script>
+    const button = document.getElementById('colorBtn');
+    const colorCodeDiv = document.getElementById('colorCode');
+
+    function getRandomColor() {
+      // Generate a random hex color
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    button.addEventListener('click', () => {
+      const randomColor = getRandomColor();
+      document.body.style.backgroundColor = randomColor;
+      colorCodeDiv.textContent = randomColor;
+    });
+  </script>
+
+</body>
+</html>
